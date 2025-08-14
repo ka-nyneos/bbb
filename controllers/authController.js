@@ -46,10 +46,9 @@ WHERE u.email = $1 AND u.password = $2;
       isLoggedIn: true,
     };
 
-    globalSession.addSession(sessionData);
+    const currentSession = globalSession.addSession(sessionData);
 
-    console.log("Current sessions after login:", globalSession.UserSessions);
-
+    console.log("Current session for this user:", currentSession);
     return res.json({
       message: "Login successful",
       user: sessionData,
@@ -61,26 +60,28 @@ WHERE u.email = $1 AND u.password = $2;
 };
 module.exports.logoutUser = async (req, res) => {
   const { userId } = req.body;
-  
+
   if (!userId) {
-    return res.status(400).json({ success: false, message: "User ID is required" });
+    return res
+      .status(400)
+      .json({ success: false, message: "User ID is required" });
   }
 
   // Convert userId to number if it comes as string
   const numericUserId = Number(userId);
-  
+
   console.log("Attempting to logout user:", numericUserId);
   console.log("Current sessions before:", globalSession.UserSessions);
-  
+
   const remainingSessions = globalSession.clearSession(numericUserId);
-  
+
   console.log("Remaining sessions after:", remainingSessions);
   console.log("Internal session map:", globalSession._getSessionMap());
-  
-  res.json({ 
-    success: true, 
+
+  res.json({
+    success: true,
     message: "Logout successful",
-    remainingSessions: remainingSessions.length
+    remainingSessions: remainingSessions.length,
   });
 };
 

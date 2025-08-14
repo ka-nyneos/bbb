@@ -7,4 +7,7 @@ const settelementController = require('../controllers/settelementController');
 // POST /settlement/filter-forward-bookings
 router.post('/filter-forward-bookings', settelementController.filterForwardBookingsForSettlement);
 router.post('/forwards-by-entity-currency', settelementController.getForwardBookingsByEntityAndCurrency);
+router.post('/cancellations', settelementController.createForwardCancellations);
+// ...existing code...
+router.post('/forward-rollover', settelementController.createForwardRollover);
 module.exports = router;
